@@ -2,7 +2,8 @@
 
 [![Python 3.7+](https://img.shields.io/badge/python-3.7+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![PyPI version](https://badge.fury.io/py/awraf-toolkit.svg)](https://badge.fury.io/py/awraf-toolkit)
+[![CI](https://github.com/afrilab/awraf/actions/workflows/ci.yml/badge.svg)](https://github.com/afrilab/awraf/actions)
+[![Version](https://img.shields.io/badge/version-1.0.0-green.svg)](https://github.com/afrilab/awraf)
 
 A comprehensive Python toolkit for the **Adaptive Weight-Based Resource Allocation Framework (AWRAF)**, designed for dynamic resource management in 6G IoT environments with Terahertz (THz) links and Intelligent Reflecting Surfaces (IRS).
 
@@ -319,6 +320,32 @@ Scenario: Smart Healthcare (IRS-THz)
 ✅ Analysis complete!
 ```
 
+## 🔬 Reproducing Paper Results
+
+To reproduce **all figures and tables** from the PIMRC 2025 paper in one command:
+
+```bash
+# Clone and install
+git clone https://github.com/afrilab/awraf.git
+cd awraf
+pip install -e .
+
+# Reproduce (seed=42, 30 trials — exact paper configuration)
+python reproduce_paper.py --seed 42 --output-dir results/
+```
+
+This generates:
+- `results/figures/figure_main.png` — 4-panel performance + scalability figure (300 DPI)
+- `results/raw_stats.csv` — per-trial data for all algorithms and scenarios
+- `results/summary_table.csv` — aggregated metrics with 95% confidence intervals
+- `results/checksum.json` — SHA-256 checksum for verification
+
+For a step-by-step walkthrough of one scenario:
+
+```bash
+python examples/reproduce_single_scenario.py
+```
+
 ## 🧪 Testing
 
 Run the test suite to ensure everything works correctly:
@@ -366,12 +393,16 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 If you use this toolkit in your research, please cite:
 
 ```bibtex
-@article{awraf2024,
-  title={AWRAF: An Energy-Aware Adaptive Weight-Based Resource Allocation Framework for IoT with THz Links and Intelligent Surfaces},
-  author={Agrawal, Kushagra and Ayaz, Ferheen and Goktas, Polat},
-  journal={arXiv preprint},
-  year={2024}
+@inproceedings{awraf_wcci2026,
+  title     = {{AWRAF}: An Energy-Aware Adaptive Weight-Based Resource Allocation
+               Framework for {IoT} with {THz} Links and Intelligent Reflecting Surfaces},
+  author    = {Agrawal, Kushagra and Ayaz, Ferheen and Goktas, Polat},
+  booktitle = {Proceedings of the IEEE World Congress on Computational Intelligence
+               (WCCI) -- International Joint Conference on Neural Networks (IJCNN)},
+  year      = {2026},
+  note      = {Code: https://github.com/afrilab/awraf}
 }
 ```
 
-
+Alternatively, use the **Cite this repository** button on the GitHub page
+(powered by `CITATION.cff`).

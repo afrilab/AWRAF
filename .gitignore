@@ -13,3 +13,12 @@ venv/
 *.ipynb
 .vscode/
 .idea/
+.DS_Store
+
+# pytest and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Results from reproduce_paper.py
+results/

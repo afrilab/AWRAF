@@ -96,7 +96,16 @@ Examples:
     parser.add_argument(
         '--seed',
         type=int,
-        help='Random seed for reproducibility'
+        default=42,
+        help='Random seed for reproducibility (default: 42)'
+    )
+
+    parser.add_argument(
+        '--lambda-penalty',
+        type=float,
+        default=0.1,
+        dest='lambda_penalty',
+        help='Load-congestion penalty factor λ in Eq.(1) (default: 0.1)'
     )
     
     args = parser.parse_args()
@@ -138,7 +147,9 @@ Examples:
     try:
         # Run simulation
         print("⏳ Running statistical analysis...")
-        results = run_statistical_analysis(scenarios, algorithms, num_trials=trials)
+        results = run_statistical_analysis(
+            scenarios, algorithms, num_trials=trials, seed=args.seed
+        )
         
         print("📈 Generating plots and analysis...")
         aggregated = analyze_and_plot(results, scenarios)

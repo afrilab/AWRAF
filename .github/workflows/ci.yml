@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          pip install pytest
+
+      - name: Run unit tests
+        run: |
+          pytest tests/ -v --tb=short
+
+      - name: CLI smoke test (headless)
+        env:
+          MPLBACKEND: Agg
+        run: |
+          awraf-sim --scenarios "BASELINE_IOT:10:2" --algorithms "AWRAF_DYNAMIC,GREEDY" --trials 2
+
+      - name: Reproduce paper results (headless, 3 trials)
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python reproduce_paper.py --seed 42 --trials 3 --no-plots --output-dir /tmp/awraf_ci_results

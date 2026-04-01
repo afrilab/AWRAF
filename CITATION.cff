@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it as below."
+type: software
+title: "AWRAF: Adaptive Weight-Based Resource Allocation Framework for 6G IoT"
+version: 1.0.0
+date-released: 2026-01-01
+url: "https://github.com/afrilab/awraf"
+repository-code: "https://github.com/afrilab/awraf"
+license: MIT
+abstract: >
+  AWRAF is an open-source Python toolkit implementing the Adaptive
+  Weight-Based Resource Allocation Framework for dynamic resource
+  management in 6G IoT environments with Terahertz (THz) communication
+  links and Intelligent Reflecting Surfaces (IRS). The framework provides
+  adaptive weight adjustment across latency, energy, and security
+  objectives for Smart Healthcare and Smart Transportation scenarios.
+
+authors:
+  - family-names: Agrawal
+    given-names: Kushagra
+    email: kush4409@gmail.com
+
+  - family-names: Ayaz
+    given-names: Ferheen
+
+  - family-names: Goktas
+    given-names: Polat
+
+keywords:
+  - 6G
+  - IoT
+  - resource allocation
+  - edge computing
+  - terahertz
+  - intelligent reflecting surfaces
+  - reinforcement learning
+  - federated learning
+  - simulation
+
+references:
+  - type: conference-paper
+    title: >
+      AWRAF: An Energy-Aware Adaptive Weight-Based Resource Allocation
+      Framework for IoT with THz Links and Intelligent Reflecting Surfaces
+    authors:
+      - family-names: Agrawal
+        given-names: Kushagra
+      - family-names: Ayaz
+        given-names: Ferheen
+      - family-names: Goktas
+        given-names: Polat
+    collection-title: "IEEE World Congress on Computational Intelligence (WCCI) — International Joint Conference on Neural Networks (IJCNN)"
+    year: 2026
